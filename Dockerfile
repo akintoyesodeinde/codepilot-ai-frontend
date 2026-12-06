@@ -17,12 +17,17 @@ ENV NODE_ENV=production
 RUN npm run build
 
 FROM base AS runner
-RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl && rm -rf /var/lib/apt/lists/*
+RUN apt-get update && apt-get upgrade -y && apt-get install -y --no-install-recommends ca-certificates curl && rm -rf /var/lib/apt/lists/*
 RUN groupadd --system --gid 1001 nodejs && useradd --system --uid 1001 --gid nodejs nextjs
 
 ENV NODE_ENV=production
 ENV PORT=3000
 ENV HOSTNAME=0.0.0.0
+ENV NODE_OPTIONS="--max-old-space-size=192"
+
+LABEL org.opencontainers.image.title="codepilot-ai-frontend" \
+      org.opencontainers.image.description="CodePilot AI Standalone React & Next.js Frontend" \
+      org.opencontainers.image.source="https://github.com/akintoyesodeinde/codepilot-ai-frontend"
 
 COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
 COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static

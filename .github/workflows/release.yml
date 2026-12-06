@@ -1,0 +1,140 @@
+name: Frontend Release (Docker Hub)
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+  workflow_dispatch:
+    inputs:
+      release_version:
+        description: Semantic release tag (e.g. v1.0.0)
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: frontend-release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  verify-ci-and-publish:
+    name: Verify CI, Scan & Publish Immutable Frontend Image
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Verify successful Frontend CI for exact commit SHA
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          STATUS=$(gh api "repos/${{ github.repository }}/actions/workflows/ci.yml/runs?head_sha=${{ github.sha }}&status=completed" \
+            --jq '.workflow_runs | map(select(.conclusion == "success")) | length')
+          if [ "$STATUS" -lt 1 ]; then
+            echo "ERROR: Refusing to publish release — no completed/success Frontend CI run exists for commit ${{ github.sha }}."
+            exit 1
+          fi
+          echo "Verified passing Frontend CI run for exact commit ${{ github.sha }}."
+
+      - name: Setup Node.js 24 LTS & Generate Production CycloneDX SBOM
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24'
+          cache: 'npm'
+
+      - name: Generate CycloneDX SBOM
+        run: |
+          npm ci --omit=dev
+          mkdir -p release-artifacts
+          npm sbom --sbom-format=cyclonedx --omit=dev > release-artifacts/frontend-sbom-cyclonedx.json
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+
+      - name: Build local image for Trivy vulnerability gate prior to publish
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          file: ./Dockerfile
+          push: false
+          load: true
+          tags: codepilot-ai-frontend:release-candidate
+
+      - name: Trivy scan Frontend image before publishing
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          scan-type: image
+          image-ref: codepilot-ai-frontend:release-candidate
+          format: json
+          output: release-artifacts/trivy-frontend.json
+          severity: CRITICAL,HIGH
+          ignore-unfixed: true
+          exit-code: '1'
+
+      - name: Validate Docker Hub credentials are configured
+        run: |
+          if [ -z "${{ secrets.DOCKERHUB_USERNAME }}" ] || [ -z "${{ secrets.DOCKERHUB_TOKEN }}" ]; then
+            echo "ERROR: DOCKERHUB_USERNAME and DOCKERHUB_TOKEN secrets must be configured."
+            exit 1
+          fi
+
+      - name: Log in to Docker Hub (scoped access token)
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Compute immutable release tags (no uncontrolled latest tag)
+        id: meta
+        run: |
+          SHORT_SHA="${GITHUB_SHA::12}"
+          VERSION="${{ inputs.release_version || github.ref_name }}"
+          echo "short_sha=${SHORT_SHA}" >> "$GITHUB_OUTPUT"
+          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
+
+      - name: Build & Push Frontend image (immutable SHA + version tag)
+        id: push_frontend
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          file: ./Dockerfile
+          push: true
+          tags: |
+            ${{ secrets.DOCKERHUB_USERNAME }}/codepilot-ai-frontend:sha-${{ steps.meta.outputs.short_sha }}
+            ${{ secrets.DOCKERHUB_USERNAME }}/codepilot-ai-frontend:${{ steps.meta.outputs.version }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Write immutable release digest metadata
+        run: |
+          jq -n \
+            --arg repo "${{ github.repository }}" \
+            --arg sha "${{ github.sha }}" \
+            --arg ver "${{ steps.meta.outputs.version }}" \
+            --arg ts "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+            --arg fe "${{ secrets.DOCKERHUB_USERNAME }}/codepilot-ai-frontend@${{ steps.push_frontend.outputs.digest }}" \
+            '{repository:$repo, commitSha:$sha, version:$ver, publishedAt:$ts, frontendImageDigest:$fe}' \
+            > release-artifacts/frontend-release-manifest.json
+          cat release-artifacts/frontend-release-manifest.json
+
+      - name: Upload release metadata, SBOM & Trivy scan artifacts
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: frontend-release-metadata-${{ steps.meta.outputs.short_sha }}
+          path: release-artifacts/
+          if-no-files-found: error
+
+      - name: Optionally notify backend deployment orchestrator (narrowly scoped cross-repo token)
+        if: ${{ secrets.CROSS_REPO_DISPATCH_TOKEN != '' && vars.APPROVED_BACKEND_IMAGE_DIGEST != '' && vars.APPROVED_WORKER_IMAGE_DIGEST != '' }}
+        env:
+          GH_TOKEN: ${{ secrets.CROSS_REPO_DISPATCH_TOKEN }}
+        run: |
+          gh workflow run deploy-sandbox.yml \
+            --repo akintoyesodeinde/copilot-ai-backend \
+            -f backend_image_digest="${{ vars.APPROVED_BACKEND_IMAGE_DIGEST }}" \
+            -f worker_image_digest="${{ vars.APPROVED_WORKER_IMAGE_DIGEST }}" \
+            -f frontend_image_digest="${{ secrets.DOCKERHUB_USERNAME }}/codepilot-ai-frontend@${{ steps.push_frontend.outputs.digest }}" \
+            -f frontend_commit_sha="${{ github.sha }}"

@@ -1,5 +1,6 @@
 node_modules
 .next
+dist
 .git
 .env
 .env.*
@@ -7,6 +8,9 @@ node_modules
 coverage
 playwright-report
 test-results
+*.pem
+*.key
+.aws
 *.log
 .DS_Store
 Thumbs.db
