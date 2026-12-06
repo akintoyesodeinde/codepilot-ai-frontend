@@ -128,13 +128,18 @@ jobs:
           if-no-files-found: error
 
       - name: Optionally notify backend deployment orchestrator (narrowly scoped cross-repo token)
-        if: ${{ secrets.CROSS_REPO_DISPATCH_TOKEN != '' && vars.APPROVED_BACKEND_IMAGE_DIGEST != '' && vars.APPROVED_WORKER_IMAGE_DIGEST != '' }}
         env:
-          GH_TOKEN: ${{ secrets.CROSS_REPO_DISPATCH_TOKEN }}
+          CROSS_REPO_DISPATCH_TOKEN: ${{ secrets.CROSS_REPO_DISPATCH_TOKEN }}
+          APPROVED_BACKEND_IMAGE_DIGEST: ${{ vars.APPROVED_BACKEND_IMAGE_DIGEST }}
+          APPROVED_WORKER_IMAGE_DIGEST: ${{ vars.APPROVED_WORKER_IMAGE_DIGEST }}
         run: |
-          gh workflow run deploy-sandbox.yml \
+          if [ -z "$CROSS_REPO_DISPATCH_TOKEN" ] || [ -z "$APPROVED_BACKEND_IMAGE_DIGEST" ] || [ -z "$APPROVED_WORKER_IMAGE_DIGEST" ]; then
+            echo "Cross-repo dispatch skipped (optional CROSS_REPO_DISPATCH_TOKEN or approved backend digests not configured)."
+            exit 0
+          fi
+          GH_TOKEN="$CROSS_REPO_DISPATCH_TOKEN" gh workflow run deploy-sandbox.yml \
             --repo akintoyesodeinde/copilot-ai-backend \
-            -f backend_image_digest="${{ vars.APPROVED_BACKEND_IMAGE_DIGEST }}" \
-            -f worker_image_digest="${{ vars.APPROVED_WORKER_IMAGE_DIGEST }}" \
+            -f backend_image_digest="$APPROVED_BACKEND_IMAGE_DIGEST" \
+            -f worker_image_digest="$APPROVED_WORKER_IMAGE_DIGEST" \
             -f frontend_image_digest="${{ secrets.DOCKERHUB_USERNAME }}/codepilot-ai-frontend@${{ steps.push_frontend.outputs.digest }}" \
             -f frontend_commit_sha="${{ github.sha }}"
