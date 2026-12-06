@@ -102,7 +102,7 @@ export default function TeamManagementPage() {
       <div>
         <h1 className="text-2xl font-bold tracking-tight">Team &amp; Role Management</h1>
         <p className="mt-1 text-sm text-[var(--muted-foreground)]">
-          Manage workspace members, RBAC assignments, and pending invitations.
+          Manage workspace members, roles, and pending invitations.
         </p>
       </div>
 
@@ -187,7 +187,7 @@ export default function TeamManagementPage() {
       <Card>
         <CardHeader>
           <CardTitle>Active Members</CardTitle>
-          <CardDescription>Users with verified access to this tenant workspace</CardDescription>
+          <CardDescription>Users with access to this workspace</CardDescription>
         </CardHeader>
         <CardContent>
           {membersQuery.isLoading ? (

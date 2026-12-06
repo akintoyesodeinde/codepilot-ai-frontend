@@ -54,10 +54,12 @@ export default function RepositoriesPage() {
         <div>
           <h1 className="text-2xl font-bold tracking-tight">Repositories</h1>
           <p className="mt-1 text-sm text-[var(--muted-foreground)]">
-            Tenant-scoped GitHub repositories tracked inside this workspace.
+            GitHub repositories tracked inside this workspace.
           </p>
         </div>
-        <Badge variant="secondary">GitHub App live sync activates in Phase 2</Badge>
+        <Button variant="outline" size="sm" asChild>
+          <Link href="/integrations">Manage GitHub Integrations</Link>
+        </Button>
       </div>
 
       {/* Filters */}

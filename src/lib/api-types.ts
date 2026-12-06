@@ -439,7 +439,7 @@ export interface AiUsageResponse {
 }
 
 // ============================================================================
-// Phase 3 — Security Intelligence, Architecture, AI Assistant, Test Studio & Analytics
+// Security Intelligence, Architecture, AI Assistant, Test Studio & Analytics
 // ============================================================================
 
 export interface SecurityScanItem {

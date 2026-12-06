@@ -77,7 +77,7 @@ export default function RegisterPage() {
       if (error instanceof ApiProblemError) {
         setServerError(error.message);
       } else {
-        setServerError('Unable to reach the CodePilot AI backend API.');
+        setServerError('Unable to connect to CodePilot AI. Please try again.');
       }
     }
   };
@@ -99,7 +99,8 @@ export default function RegisterPage() {
           <CardHeader>
             <CardTitle className="text-xl">Create your CodePilot AI account</CardTitle>
             <CardDescription>
-              Passwords are protected using Argon2id and HttpOnly rotated sessions.
+              Set up your engineering workspace to connect GitHub repositories and automate code
+              reviews.
             </CardDescription>
           </CardHeader>
           <CardContent>

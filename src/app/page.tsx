@@ -18,51 +18,51 @@ import { ThemeToggle } from '@/components/ThemeToggle';
 const CAPABILITIES = [
   {
     icon: ShieldCheck,
-    title: 'Multi-Tenant Security & RBAC',
-    badge: 'Live — Phase 1',
+    title: 'Team Workspaces & Access Control',
+    badge: 'Workspaces',
     badgeVariant: 'success' as const,
     description:
-      'Strict tenant isolation backed by composite MySQL keys, Argon2id sessions, refresh token rotation, CSRF protection, and four-role workspace RBAC.',
+      'Organize repositories, members, audit trails, and usage quotas inside isolated team workspaces with granular role permissions.',
   },
   {
     icon: GitPullRequest,
-    title: 'Automated PR Review Engine',
-    badge: 'Live — Phase 2',
+    title: 'Automated Pull Request Reviews',
+    badge: 'Code Review',
     badgeVariant: 'success' as const,
     description:
-      'GitHub App webhook ingestion, SQS asynchronous workers, Tree-sitter indexing, provider-agnostic AI orchestration, and human-approved GitHub publishing.',
+      'Analyze pull request diffs automatically, highlight code quality and logic issues inline, and require engineer approval before publishing to GitHub.',
   },
   {
     icon: Lock,
-    title: 'Deterministic Security Intelligence',
-    badge: 'Live — Phase 3',
+    title: 'Security & Dependency Intelligence',
+    badge: 'Security',
     badgeVariant: 'success' as const,
     description:
-      'Semgrep SAST, Gitleaks secret redaction, OSV-Scanner dependency auditing, ESLint, and Trivy scanning strictly separated from advisory AI insights.',
+      'Detect static code vulnerabilities, exposed secrets, vulnerable dependencies, and container misconfigurations with structured triage workflows.',
   },
   {
     icon: Network,
     title: 'Software Architecture Explorer',
-    badge: 'Live — Phase 3',
+    badge: 'Architecture',
     badgeVariant: 'success' as const,
     description:
-      'Deterministic dependency graph analysis detecting circular dependencies, architectural layer violations, and coupling hotspots in React Flow.',
+      'Visualize module dependency graphs, identify circular dependencies, and monitor layer boundaries and coupling hotspots.',
   },
   {
     icon: Bot,
     title: 'Repository-Aware AI Assistant',
-    badge: 'Live — Phase 3',
+    badge: 'AI Assistant',
     badgeVariant: 'success' as const,
     description:
-      'Commit-scoped RAG with verified file and line citations, workspace spend limits, and strict prompt-injection isolation.',
+      'Ask questions about your codebase with grounded file and line citations, code explanations, and safe refactoring guidance.',
   },
   {
     icon: FlaskConical,
     title: 'AI Test Studio',
-    badge: 'Live — Phase 3',
+    badge: 'Testing',
     badgeVariant: 'success' as const,
     description:
-      'Syntax-validated unit, integration, and regression test suggestions with boundary condition checks and zero untrusted code execution on host.',
+      'Generate syntax-checked unit, integration, and regression tests for changed modules with review and export controls.',
   },
 ];
 
@@ -104,8 +104,8 @@ export default function LandingPage() {
               </h1>
               <p className="mt-6 text-lg leading-relaxed text-[var(--muted-foreground)]">
                 CodePilot AI unifies GitHub repository management, automated pull request reviews,
-                deterministic vulnerability scanning, architecture analysis, and AI-assisted testing
-                inside a multi-tenant engineering workspace.
+                vulnerability scanning, architecture analysis, and AI-assisted testing inside one
+                collaborative engineering workspace.
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <Button size="lg" asChild>
@@ -121,15 +121,15 @@ export default function LandingPage() {
               <div className="mt-10 flex flex-wrap gap-6 text-sm text-[var(--muted-foreground)]">
                 <span className="flex items-center gap-2">
                   <ShieldCheck className="h-4 w-4 text-emerald-500" aria-hidden="true" />
-                  Argon2id + HttpOnly Sessions
+                  GitHub App Integration
                 </span>
                 <span className="flex items-center gap-2">
                   <Users className="h-4 w-4 text-[var(--primary)]" aria-hidden="true" />
-                  4-Role Workspace RBAC
+                  Role-Based Team Access
                 </span>
                 <span className="flex items-center gap-2">
                   <Lock className="h-4 w-4 text-amber-500" aria-hidden="true" />
-                  Zero Cross-Tenant Leakage
+                  Isolated Team Workspaces
                 </span>
               </div>
             </div>
@@ -140,13 +140,12 @@ export default function LandingPage() {
         <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:py-24">
           <div className="mb-10 max-w-2xl">
             <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">
-              Engineered in four verifiable production phases
+              Everything your engineering team needs in one platform
             </h2>
             <p className="mt-2 text-[var(--muted-foreground)]">
-              Phases 1 through 3 deliver the multi-tenant REST API, MySQL 8.4 foundation, GitHub App
-              integrations, asynchronous SQS workers, Tree-sitter indexing, automated PR reviews,
-              deterministic security scanning, interactive React Flow architecture analysis,
-              advisory SSE AI assistant, and syntax-validated AI Test Studio.
+              Connect your repositories to automate pull request reviews, surface security
+              vulnerabilities early, inspect dependency graphs, and accelerate test coverage with
+              full human oversight.
             </p>
           </div>
 
@@ -175,7 +174,7 @@ export default function LandingPage() {
 
       <footer className="border-t border-[var(--border)] bg-[var(--card)] py-8">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 text-sm text-[var(--muted-foreground)] sm:flex-row sm:px-6">
-          <p>CodePilot AI — Standalone Next.js Frontend &amp; Headless REST API</p>
+          <p>CodePilot AI — Intelligent Code Review Platform</p>
           <div className="flex items-center gap-4">
             <Link href="/login" className="hover:text-[var(--foreground)]">
               Sign in

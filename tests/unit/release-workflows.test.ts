@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 
-describe('Phase 4 — Release & CI Workflow Supply-Chain Security', () => {
+describe('Release & CI Workflow Supply-Chain Security', () => {
   it('pins all third-party GitHub Actions to 40-char commit SHAs, includes Trivy image scanning, and contains zero static AWS keys', () => {
     const wfDir = path.join(process.cwd(), '.github', 'workflows');
     for (const file of ['ci.yml', 'release.yml']) {

@@ -45,7 +45,6 @@ interface NavItem {
   label: string;
   href: string;
   icon: React.ComponentType<{ className?: string }>;
-  phaseBadge?: string;
   permission?: string;
 }
 
@@ -243,7 +242,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
       <div className="mt-6 rounded-xl border border-[var(--border)] bg-[var(--muted)]/50 p-3">
         <div className="flex items-center gap-2 text-xs font-semibold">
           <ShieldCheck className="h-4 w-4 text-emerald-500" aria-hidden="true" />
-          Tenant Isolation Active
+          Workspace Access
         </div>
         <p className="mt-1 text-xs text-[var(--muted-foreground)]">
           Role:{' '}

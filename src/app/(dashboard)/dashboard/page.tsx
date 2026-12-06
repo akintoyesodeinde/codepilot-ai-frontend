@@ -58,7 +58,7 @@ export default function DashboardOverviewPage() {
       <Card>
         <CardContent className="flex items-center gap-3 p-6 text-sm text-red-600 dark:text-red-400">
           <AlertCircle className="h-5 w-5 shrink-0" aria-hidden="true" />
-          <span>Failed to load workspace analytics from the backend API.</span>
+          <span>Failed to load workspace overview. Please try again.</span>
           <Button variant="outline" size="sm" onClick={() => void overviewQuery.refetch()}>
             Retry
           </Button>
@@ -110,15 +110,14 @@ export default function DashboardOverviewPage() {
         <div>
           <h1 className="text-2xl font-bold tracking-tight">Engineering Intelligence Overview</h1>
           <p className="mt-1 text-sm text-[var(--muted-foreground)]">
-            Live workspace metrics for{' '}
-            <span className="font-medium text-[var(--foreground)]">{activeWorkspace?.name}</span>{' '}
-            sourced directly from MySQL via the backend REST API.
+            Workspace overview for{' '}
+            <span className="font-medium text-[var(--foreground)]">{activeWorkspace?.name}</span>.
           </p>
         </div>
         <div className="flex items-center gap-2">
           <Badge variant="success">
             <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
-            Phase 3 Intelligence Active
+            Workspace Active
           </Badge>
         </div>
       </div>
@@ -158,7 +157,7 @@ export default function DashboardOverviewPage() {
               <EmptyState
                 icon={<FolderGit2 className="h-5 w-5" />}
                 title="No repositories connected yet"
-                description="Connect a GitHub App installation in Phase 2 or seed synthetic development repositories to populate language analytics."
+                description="Connect a GitHub repository in Integrations to view language distribution and repository analytics."
               />
             ) : (
               <div className="h-64 w-full">
@@ -194,9 +193,7 @@ export default function DashboardOverviewPage() {
         <Card>
           <CardHeader>
             <CardTitle>Workspace Quotas &amp; AI Budget</CardTitle>
-            <CardDescription>
-              Enforced application-level spending and resource guardrails
-            </CardDescription>
+            <CardDescription>Monthly usage limits and workspace quotas</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             {data.usage ? (
@@ -309,7 +306,7 @@ export default function DashboardOverviewPage() {
             <div>
               <CardTitle>Recent Workspace Activity</CardTitle>
               <CardDescription>
-                Security and operational events logged for this tenant
+                Recent security and operational events in this workspace
               </CardDescription>
             </div>
             <Button variant="ghost" size="sm" asChild>

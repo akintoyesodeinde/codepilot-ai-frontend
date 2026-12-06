@@ -5,19 +5,18 @@ import { EmptyState } from '@/components/ui/feedback';
 import { Badge } from '@/components/ui/badge';
 
 describe('Core dashboard UI components', () => {
-  it('clearly labels upcoming Phase 2/3 modules as unavailable in Phase 1', () => {
+  it('renders upcoming module card with status and planned capabilities', () => {
     render(
       <PlannedModuleCard
         title="Security Intelligence"
-        phase={3}
         summary="Deterministic SAST and dependency scanning"
         capabilities={['Semgrep static analysis', 'Gitleaks redacted secret detection']}
       />,
     );
 
     expect(screen.getByRole('heading', { name: 'Security Intelligence' })).toBeInTheDocument();
-    expect(screen.getByText('Scheduled for Phase 3')).toBeInTheDocument();
-    expect(screen.getByText('Module Status: Unavailable in Phase 1')).toBeInTheDocument();
+    expect(screen.getByText('Coming Soon')).toBeInTheDocument();
+    expect(screen.getByText('Module Status: Preview Unavailable')).toBeInTheDocument();
     expect(screen.getByText('Semgrep static analysis')).toBeInTheDocument();
   });
 

@@ -6,12 +6,10 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 
 export function PlannedModuleCard({
   title,
-  phase,
   summary,
   capabilities,
 }: {
   title: string;
-  phase: number;
   summary: string;
   capabilities: string[];
 }) {
@@ -23,7 +21,7 @@ export function PlannedModuleCard({
             <h1 className="text-2xl font-bold tracking-tight">{title}</h1>
             <Badge variant="warning">
               <Clock className="h-3 w-3" aria-hidden="true" />
-              Scheduled for Phase {phase}
+              Coming Soon
             </Badge>
           </div>
           <p className="mt-1 text-sm text-[var(--muted-foreground)]">{summary}</p>
@@ -38,11 +36,10 @@ export function PlannedModuleCard({
 
       <Card>
         <CardHeader>
-          <CardTitle>Module Status: Unavailable in Phase 1</CardTitle>
+          <CardTitle>Module Status: Preview Unavailable</CardTitle>
           <CardDescription>
-            CodePilot AI is being delivered across four gated engineering phases. This capability is
-            intentionally disabled until its backend workers, migrations, and security tests are
-            verified in Phase {phase}.
+            This workspace module is currently disabled for your organization. Contact your
+            workspace administrator to enable it when available.
           </CardDescription>
         </CardHeader>
         <CardContent>

@@ -64,7 +64,7 @@ export default function LoginPage() {
       if (error instanceof ApiProblemError) {
         setServerError(error.message);
       } else {
-        setServerError('Unable to reach the CodePilot AI backend API.');
+        setServerError('Unable to connect to CodePilot AI. Please try again.');
       }
     }
   };

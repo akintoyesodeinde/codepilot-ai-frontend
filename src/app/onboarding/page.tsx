@@ -134,7 +134,7 @@ export default function OnboardingPage() {
                 <Label htmlFor="name">Workspace name</Label>
                 <Input
                   id="name"
-                  placeholder="Acme Platform Engineering"
+                  placeholder="Platform Engineering"
                   aria-invalid={Boolean(errors.name)}
                   {...register('name', {
                     onChange: (e) => handleNameChange(e.target.value),
@@ -149,7 +149,7 @@ export default function OnboardingPage() {
                 <Label htmlFor="slug">Workspace slug</Label>
                 <Input
                   id="slug"
-                  placeholder="acme-platform-engineering"
+                  placeholder="platform-engineering"
                   aria-invalid={Boolean(errors.slug)}
                   {...register('slug')}
                 />

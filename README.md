@@ -17,7 +17,7 @@ Standalone React and Next.js App Router engineering intelligence dashboard for *
 - TanStack Query, Zustand, React Hook Form, Zod, Recharts
 - Vitest + Testing Library, Playwright E2E smoke suite, Multi-stage non-root Docker
 
-## Implemented Workflows (Phases 1–3 Complete)
+## Core Capabilities
 
 - **Authentication & Multi-Tenancy:** Register, login, HttpOnly cookie sessions, CSRF protection, CSP/HSTS security headers, workspace switching, RBAC team management, notifications, audit logs, workspace AI budget & retention settings.
 - **GitHub Integrations (`/integrations`):** Connect GitHub App installations, manage installation status, and inspect least-privilege scopes.
@@ -53,7 +53,7 @@ npm run build
 npm run test:e2e
 ```
 
-## Container Release & AWS Sandbox CD (Phase 4)
+## Container Release & Deployment
 
 - `.github/workflows/ci.yml` enforces Prettier, ESLint, strict TypeScript, unit & component tests, `npm audit --omit=dev --audit-level=high`, CycloneDX SBOM generation, production `next build`, Playwright Chromium E2E smoke tests, multi-stage Docker Buildx build, and Trivy container image vulnerability scanning.
 - `.github/workflows/release.yml` verifies passing CI for the exact commit SHA, runs a Trivy image security gate, generates a CycloneDX SBOM, publishes immutable SHA & semver tagged `codepilot-ai-frontend` Docker Hub images (recording `@sha256` digests, zero `:latest` tags, zero static AWS keys), and optionally notifies the authoritative backend deployment orchestrator (`copilot-ai-backend/.github/workflows/deploy-sandbox.yml`).

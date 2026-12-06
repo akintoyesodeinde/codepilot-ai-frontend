@@ -67,7 +67,7 @@ export default function IntegrationsPage() {
       if (result.mode === 'fixture') {
         setFeedback({
           type: 'success',
-          text: `Connected sandbox GitHub App installation (${result.login}) and synced ${result.synced} repositories.`,
+          text: `Connected GitHub App installation (${result.login}) and synced ${result.synced} repositories.`,
         });
         void queryClient.invalidateQueries({ queryKey: ['github-installations'] });
         void queryClient.invalidateQueries({ queryKey: ['repositories'] });
@@ -111,7 +111,7 @@ export default function IntegrationsPage() {
         <div>
           <h1 className="text-2xl font-bold tracking-tight">GitHub App Integrations</h1>
           <p className="mt-1 text-sm text-[var(--muted-foreground)]">
-            Least-privilege GitHub App installations scoped to this tenant workspace.
+            Least-privilege GitHub App installations connected to this workspace.
           </p>
         </div>
 

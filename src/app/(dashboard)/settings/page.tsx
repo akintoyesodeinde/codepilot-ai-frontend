@@ -128,9 +128,10 @@ function WorkspaceSettingsForm({
 
       <Card>
         <CardHeader>
-          <CardTitle>AI Review Governance &amp; Spending Guardrails</CardTitle>
+          <CardTitle>Review Governance &amp; Budget Controls</CardTitle>
           <CardDescription>
-            Controls applied to Phase 2–3 automated reviews and AI assistant workflows.
+            Configure approval policies and monthly limits for automated reviews and assistant
+            workflows.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-5">
@@ -156,7 +157,7 @@ function WorkspaceSettingsForm({
             <div>
               <Label htmlFor="auto-review">Auto-schedule PR reviews on webhook events</Label>
               <p className="text-xs text-[var(--muted-foreground)]">
-                Automatically queue pull request analyses when GitHub webhooks arrive (Phase 2).
+                Automatically queue pull request analyses when GitHub webhooks arrive.
               </p>
             </div>
             <Switch
@@ -237,8 +238,8 @@ export default function WorkspaceSettingsPage() {
       <div>
         <h1 className="text-2xl font-bold tracking-tight">Workspace Settings</h1>
         <p className="mt-1 text-sm text-[var(--muted-foreground)]">
-          Configure tenant identity, human-in-the-loop review governance, retention, and AI budget
-          caps.
+          Configure workspace identity, review approval policies, data retention, and monthly budget
+          limits.
         </p>
       </div>
 

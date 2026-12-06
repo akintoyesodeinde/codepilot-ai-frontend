@@ -73,15 +73,15 @@ export default function EngineeringAnalyticsPage() {
       <div>
         <h1 className="text-2xl font-bold tracking-tight">Engineering Intelligence Analytics</h1>
         <p className="mt-1 text-sm text-[var(--muted-foreground)]">
-          Real metrics derived strictly from persisted MySQL scans, AST dependency graphs, PR
-          reviews, and AI usage records — zero fabricated numbers.
+          Workspace code quality, security posture, pull request review performance, and AI usage
+          metrics.
         </p>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <Card>
           <CardHeader className="pb-2">
-            <CardDescription>Deterministic Code Health</CardDescription>
+            <CardDescription>Code Health Score</CardDescription>
             <CardTitle className="text-3xl">
               {cq?.summary.codeHealthScore !== null && cq?.summary.codeHealthScore !== undefined
                 ? `${cq.summary.codeHealthScore} / 100`
